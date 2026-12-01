@@ -1,0 +1,28 @@
+name: Discord Release Notification
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (leave blank for latest stable release)"
+        type: string
+        required: false
+      send:
+        description: "Send to Discord (leave unchecked to preview)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    uses: AZUSTOCK/azu-workflows/.github/workflows/reusable-discord-release.yml@main
+    with:
+      pypi_package: "azucout"
+      tag: ${{ inputs.tag || '' }}
+      send: ${{ inputs.send || false }}
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
