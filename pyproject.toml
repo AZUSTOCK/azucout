@@ -5,16 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "azucout"
 dynamic = ["version"]
-description = "Zero-dependency structured console output, CJK-aligned tables, reminders, and timers for Python CLI tools."
+description = "Zero-dependency structured console output, CJK-aligned tables, progress bars, spinners, reminders, and timers for Python CLI tools."
 readme = "README.md"
 license = { file = "LICENSE.md" }
 requires-python = ">=3.9"
 authors = [
   { name = "Kazekawa-azusa" }
 ]
-keywords = ["cli", "console", "logging", "terminal", "ansi", "table", "timer", "cjk"]
+keywords = ["cli", "console", "logging", "terminal", "ansi", "table", "timer", "progress", "spinner", "cjk"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
@@ -38,3 +38,6 @@ version = { attr = "azucout.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["azucout*"]
+
+[tool.setuptools.package-data]
+azucout = ["py.typed"]
