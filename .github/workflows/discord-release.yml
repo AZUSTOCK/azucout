@@ -21,7 +21,7 @@ jobs:
   notify:
     uses: AZUSTOCK/azu-workflows/.github/workflows/reusable-discord-release.yml@main
     with:
-      pypi_package: "azucout"
+      pypi_package: "azubar"
       tag: ${{ inputs.tag || '' }}
       send: ${{ inputs.send || false }}
     secrets:

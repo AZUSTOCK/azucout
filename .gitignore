@@ -5,3 +5,6 @@ build/
 dist/
 .venv/
 .pytest_cache/
+
+# AZUSTOCK local log template
+logs/_template/
